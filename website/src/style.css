@@ -15,8 +15,10 @@
 }
 
 * { box-sizing: border-box; min-width: 0; }
-html { scroll-behavior: smooth; scroll-snap-type: y mandatory; }
-body { margin: 0; background: var(--night); color: var(--night); font: 400 17px/1.5 Inter, system-ui, sans-serif; }
+/* The body scrolls, not the browser window, so that nothing moves a phone's
+   address bar: see scroll.ts. */
+html { height: 100%; overflow: hidden; }
+body { height: 100vh; height: 100dvh; overflow: hidden auto; scroll-behavior: smooth; scroll-snap-type: y mandatory; margin: 0; background: var(--night); color: var(--night); font: 400 17px/1.5 Inter, system-ui, sans-serif; }
 h1, h2, h3, p, ul { margin: 0; padding: 0; }
 h1, h2 { font-weight: 600; letter-spacing: -.025em; line-height: 1.08; }
 img { display: block; max-width: 100%; height: auto; }
@@ -111,5 +113,5 @@ footer .in { padding-block: clamp(18px, 4vh, 60px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+  body { scroll-behavior: auto; }
 }
