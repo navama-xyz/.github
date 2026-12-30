@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="0 0 512 512">
+  <title>Untitled-18</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <rect id="background" x="0" y="0" width="512" height="512" fill="#120b1f"/>
+    <polyline id="N-peak" points="100,324 196,108 256,243" fill="none" stroke="#ede9fe" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline id="gap" points="220,324 316,108 412,324" fill="none" stroke="#120b1f" stroke-width="42" stroke-linejoin="round"/>
+    <polyline id="A-peak" points="220,324 316,108 412,324" fill="none" stroke="#7c3aed" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+    <g>
+      <path d="M120.784 436 L124.78 436 L124.78 400.9 L148.54 436 L152.536 436 L152.536 396.094 L148.54 396.094 L148.54 429.196 L126.184 396.094 L120.784 396.094 Z" fill="#ede9fe"/>
+      <path d="M163.66 436 L167.872 436 L173.704 422.554 L192.28 422.554 L198.058 436 L202.432 436 L185.26 396.094 L180.778 396.094 Z M175.216 418.936 L183.046 400.63 L190.714 418.936 Z" fill="#7c3aed"/>
+      <path d="M222.682 436 L226.57 436 L243.094 396.094 L238.774 396.094 L224.68 431.032 L210.64 396.094 L206.266 396.094 Z" fill="#ede9fe"/>
+      <path d="M246.982 436 L251.194 436 L257.026 422.554 L275.602 422.554 L281.38 436 L285.754 436 L268.582 396.094 L264.1 396.094 Z M258.538 418.936 L266.368 400.63 L274.036 418.936 Z" fill="#7c3aed"/>
+      <path d="M296.932 436 L300.928 436 L300.928 400.468 L315.886 436 L319.342 436 L334.354 400.468 L334.354 436 L338.35 436 L338.35 396.094 L332.14 396.094 L317.668 430.06 L303.142 396.094 L296.932 396.094 Z" fill="#ede9fe"/>
+      <path d="M349.474 436 L353.686 436 L359.518 422.554 L378.094 422.554 L383.872 436 L388.246 436 L371.074 396.094 L366.592 396.094 Z M361.03 418.936 L368.86 400.63 L376.528 418.936 Z" fill="#7c3aed"/>
+    </g>
+  </g>
+</svg>

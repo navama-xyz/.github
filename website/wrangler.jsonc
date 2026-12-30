@@ -1,0 +1,10 @@
+// Tells Cloudflare what `npx wrangler deploy` publishes: the built page, as
+// static files. "name" must be the project's name in the dashboard.
+{
+  "name": "navama-xyz",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}
