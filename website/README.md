@@ -1,11 +1,13 @@
 # navama.xyz
 
-One page, written in React and TypeScript and built with Vite. React runs only
-in the build: visitors get plain HTML and CSS, with no JavaScript.
+Three full-screen pages, one after another, written in React and TypeScript and
+built with Vite. React runs only in the build: visitors get plain HTML and CSS,
+and one small script.
 
 - `src/projects.ts`: the "For developers" list. **Add a project here.**
 - `src/pages.tsx`: the home page and the "not found" page.
 - `src/style.css`: the styles.
+- `src/scroll.ts`: the movement from page to page. `duration` sets its speed.
 - `public/share.png`: the picture for shared links, exported from
   `design/website-share-picture.figcraft`.
 

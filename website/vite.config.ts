@@ -4,7 +4,7 @@ import { defineConfig, runnerImport, type Plugin } from "vite";
 
 const file = (path: string) => fileURLToPath(new URL(path, import.meta.url));
 
-/** Writes the React page into the HTML, so visitors get no JavaScript. */
+/** Writes the React page into the HTML, so visitors do not download React. */
 function reactToHtml(): Plugin {
   return {
     name: "react-to-html",

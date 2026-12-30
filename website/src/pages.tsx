@@ -35,7 +35,7 @@ function Footer() {
 export const home = (
   <>
     <a className="skip" href="#projects">Skip to the projects</a>
-    <header className="band night hero">
+    <header className="page band night hero">
       <div className="in">
         <nav className="bar" aria-label="Main">
           <Brand />
@@ -50,8 +50,8 @@ export const home = (
         <Peaks />
       </div>
     </header>
-    <main id="projects">
-      <section className="band mde">
+    <main id="projects" tabIndex={-1}>
+      <section className="page band mde">
         <div className="in">
           <div>
             <h2>md-editor</h2>
@@ -71,30 +71,32 @@ export const home = (
           />
         </div>
       </section>
-      <section className="band devs">
-        <div className="in">
-          <h2>For developers</h2>
-          <ul>
-            {projects.map(({ name, text, price, source, link }) => (
-              <li key={name}>
-                <div>
-                  <h3>{name}</h3>
-                  <p className="small">{price}, {source}</p>
-                </div>
-                <p>{text}</p>
-                <a href={link.url} aria-label={`${link.label}: ${name}`}>{link.label}</a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <div className="page last">
+        <section className="band devs">
+          <div className="in">
+            <h2>For developers</h2>
+            <ul>
+              {projects.map(({ name, text, price, source, link }) => (
+                <li key={name}>
+                  <div>
+                    <h3>{name}</h3>
+                    <p className="small">{price}, {source}</p>
+                  </div>
+                  <p>{text}</p>
+                  <a href={link.url} aria-label={`${link.label}: ${name}`}>{link.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+        <Footer />
+      </div>
     </main>
-    <Footer />
   </>
 );
 
 export const notFound = (
-  <main className="band night lost">
+  <main className="page band night hero">
     <div className="in">
       <div className="bar"><Brand /></div>
       <div className="pitch">

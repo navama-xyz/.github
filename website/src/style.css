@@ -15,15 +15,20 @@
 }
 
 * { box-sizing: border-box; min-width: 0; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-snap-type: y mandatory; }
 body { margin: 0; background: var(--night); color: var(--night); font: 400 17px/1.5 Inter, system-ui, sans-serif; }
 h1, h2, h3, p, ul { margin: 0; padding: 0; }
 h1, h2 { font-weight: 600; letter-spacing: -.025em; line-height: 1.08; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+main:focus { outline: none; }
 
 .band { padding-inline: 24px; }
+/* Each .page fills the screen, and scrolling stops at one page after another.
+   A page grows when its content doesn't fit, and scrolls inside. */
+.page { display: flex; flex-direction: column; justify-content: center; min-height: 100vh; min-height: 100dvh; overflow: hidden; scroll-snap-align: start; scroll-snap-stop: always; }
+.page > .in, .devs > .in { width: 100%; }
 .in { max-width: 1200px; margin-inline: auto; }
 .night { background: var(--night); color: var(--pale); }
 .small { font-size: 15px; }
@@ -46,18 +51,16 @@ a { color: inherit; }
 .line:hover { background: #0001; }
 .pale:focus-visible, .ink:focus-visible { outline-color: var(--purple); }
 
-.hero, .lost { overflow: hidden; }
-.hero .in, .lost .in { position: relative; min-height: 690px; padding-top: 32px; }
-.lost { min-height: 100vh; }
-.pitch { position: relative; padding-top: 170px; }
+.hero > .in { position: relative; flex: 1; display: flex; flex-direction: column; padding-block: 32px; }
+.pitch { position: relative; z-index: 1; margin-block: auto; padding-block: 24px 6vh; }
 .pitch h1 { font-size: 68px; }
 .pitch p { max-width: 520px; margin: 24px 0 34px; color: #cfc8de; font-size: 20px; }
-.peaks { position: absolute; overflow: visible; top: 170px; left: 620px; width: 760px; fill: none; stroke-width: 22; stroke-linecap: round; stroke-linejoin: round; }
+.peaks { position: absolute; overflow: visible; top: 18vh; left: 620px; width: clamp(760px, 86vh, 1100px); fill: none; stroke-width: 22; stroke-linecap: round; stroke-linejoin: round; }
 .peaks .n { stroke: var(--pale); }
 .peaks .a { stroke: var(--purple); }
 .peaks .gap { stroke: var(--night); stroke-width: 42; }
 
-.mde { background: var(--yellow); color: var(--ink); padding-block: 91px; }
+.mde { background: var(--yellow); color: var(--ink); padding-block: 40px; }
 .mde .in { display: grid; grid-template-columns: 390px 1fr; gap: 50px; align-items: center; }
 .mde h2 { font-size: 58px; }
 .mde h2 + p { margin-top: 18px; font-size: 20px; }
@@ -65,8 +68,9 @@ a { color: inherit; }
 .mde img { border-radius: 14px; }
 .acts { display: flex; flex-wrap: wrap; gap: 16px; margin: 32px 0 24px; }
 
-.devs { background: var(--paper); padding-block: 84px 76px; }
-.devs h2 { font-size: 46px; margin-bottom: 38px; }
+.last { background: var(--paper); }
+.devs { flex: 1; display: grid; align-items: center; padding-block: clamp(24px, 6vh, 84px); }
+.devs h2 { font-size: 46px; margin-bottom: clamp(20px, 4vh, 38px); }
 .devs ul { list-style: none; }
 .devs li { display: grid; grid-template-columns: 270px 1fr auto; gap: 40px; align-items: center; padding: 19px 0; border-top: 1px solid #d6cdf3; }
 .devs h3 { font-size: 20px; font-weight: 600; }
@@ -75,33 +79,35 @@ a { color: inherit; }
 .devs a { color: #6227c9; font-weight: 600; text-underline-offset: 5px; }
 .devs a:hover { text-decoration-thickness: 2px; }
 
-footer .in { padding-block: 60px; }
+footer .in { padding-block: clamp(18px, 4vh, 60px); }
 
 @media (max-width: 1100px) {
   .pitch h1 { font-size: 54px; }
   .pitch p { max-width: 440px; }
-  .peaks { left: 52%; width: 620px; top: 260px; }
+  .peaks { left: 52%; width: 620px; top: 30vh; }
   .mde .in { grid-template-columns: 1fr 1.2fr; }
 }
 
 @media (max-width: 800px) {
   .wide { display: none; }
   .brand { --k: .165; }
-  .hero .in, .lost .in { min-height: 0; padding-top: 20px; }
-  .pitch { padding-top: 58px; }
+  .hero > .in { padding-block: 20px 0; }
+  .pitch { padding-block: 32px 0; }
   .pitch h1 { font-size: clamp(28px, 9.2vw, 48px); }
   .pitch p { margin: 18px 0 28px; font-size: 18px; }
-  .peaks { position: static; display: block; width: 100%; max-width: 480px; margin: 44px auto 0; }
-  .mde { padding-block: 48px; }
+  .peaks { position: static; display: block; width: 100%; max-width: 480px; margin: 36px auto 0; }
+  .mde { padding-block: 32px; }
   .mde .in { grid-template-columns: 1fr; gap: 28px; }
   .mde h2 { font-size: 42px; }
   .mde h2 + p { margin-top: 14px; font-size: 18px; }
   .mde img { border-radius: 10px; }
   .acts { gap: 12px; margin: 22px 0 18px; }
-  .devs { padding-block: 48px 14px; }
-  .devs h2 { font-size: 34px; margin-bottom: 24px; }
-  .devs li { grid-template-columns: 1fr; gap: 8px; padding: 18px 0 22px; justify-items: start; }
-  footer .in { padding-block: 36px; }
+  .devs { padding-block: 24px 12px; }
+  .devs h2 { font-size: 34px; margin-bottom: 18px; }
+  .devs li { grid-template-columns: 1fr auto; gap: 6px 12px; padding: 14px 0; }
+  .devs h3 { font-size: 18px; }
+  .devs li > p { grid-row: 2; grid-column: 1 / -1; font-size: 16px; }
+  footer .in { padding-block: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
